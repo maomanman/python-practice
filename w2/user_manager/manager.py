@@ -5,7 +5,7 @@ class UserManager(object):
     def __init__(self):
         self.users = []
 
-    def add(self, new_user, new_age):
+    def add(self, new_user, new_age, **kwargs):
         if isinstance(new_user, str) and isinstance(new_age, int):
             new_user = new_user.strip()
             name_len = len(new_user)
@@ -19,7 +19,7 @@ class UserManager(object):
         if ret is not None:
             return None
 
-        user = User(new_user, new_age)
+        user = User(new_user, new_age,**kwargs)
         self.users.append(user)
         return user
 

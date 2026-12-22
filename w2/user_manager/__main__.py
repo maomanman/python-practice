@@ -1,4 +1,4 @@
-from .manager import UserManager
+from . import UserManager
 import json, tempfile, pathlib
 
 if __name__ == "__main__":
@@ -41,3 +41,6 @@ if __name__ == "__main__":
         assert json.loads(p.read_text(encoding="utf-8")) == mgr.all()
         assert mgr.export(pathlib.Path(tmp) / "no_dir" / "u.json") is None
     print("验收通过", len(mgr.all()), "条")
+
+    mgr.add("alice", 30, email="a@x.com", vip=True)
+    print(mgr.all())
