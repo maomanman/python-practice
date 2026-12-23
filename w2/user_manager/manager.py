@@ -1,10 +1,13 @@
 from .models import User
+from .decorators import timer
 import json
+
 
 class UserManager(object):
     def __init__(self):
         self.users = []
 
+    @timer
     def add(self, new_user, new_age, **kwargs):
         if isinstance(new_user, str) and isinstance(new_age, int):
             new_user = new_user.strip()
@@ -19,7 +22,7 @@ class UserManager(object):
         if ret is not None:
             return None
 
-        user = User(new_user, new_age,**kwargs)
+        user = User(new_user, new_age, **kwargs)
         self.users.append(user)
         return user
 
